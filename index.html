@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Образовательный прототип системы поддержки принятия врачебных решений для прогнозирования и коррекции роста человека. Калькуляторы Таннера и Бейли–Пино, биотехнологии роста.">
+  <meta name="theme-color" content="#082b45">
+  <title>Рост человека — прогнозирование и коррекция</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='12' fill='%23082b45'/%3E%3Cpath d='M12 31.5c9-2 17-8 20-20' stroke='%2320b9ad' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M10.5 30.5 14 34l-3.5 3.5-3.5-3.5 3.5-3.5Z' fill='%2320b9ad'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Перейти к калькуляторам</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M12 31.5c9-2 17-8 20-20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M14 12.5c8 2 14 8 16 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+            <path d="M10.5 30.5 14 34l-3.5 3.5-3.5-3.5 3.5-3.5Z" fill="currentColor"/>
+            <path d="m32.5 9.5 3 3-3 3-3-3 3-3Z" fill="currentColor" opacity=".65"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Рост <span>человека</span></strong>
+          <small>прогнозирование и коррекция роста</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-link is-active" type="button" data-tab-target="calc">Калькулятор</button>
+        <button class="nav-link" type="button" data-tab-target="clinician">Ассистент врача</button>
+        <button class="nav-link" type="button" data-tab-target="child">Будущий ребёнок</button>
+        <button class="nav-link" type="button" data-tab-target="tech">Технологии</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="prototype-pill"><span class="pulse-dot"></span>Прототип СППВР</span>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить светлую / тёмную тему">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 15.1A8.4 8.4 0 0 1 8.9 4a8.4 8.4 0 1 0 11.1 11.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Биология · биомедицина · педиатрия</div>
+          <h1 id="heroTitle">Рост человека как <span>измеримая система</span></h1>
+          <p class="hero-lead">Интерактивная платформа для прогнозирования конечного роста, оценки скелетного созревания и разбора современных и перспективных биотехнологий. Сделана для делегирования врачебной рутинной работы.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-open-tab="calc">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V9m7 10V5m7 14v-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M3.5 19.5h17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              Открыть калькулятор
+            </button>
+            <a class="button button-ghost" href="#methodology" data-model-link aria-controls="modelDetails">
+              Как устроена модель
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <ul class="hero-tags" aria-label="Ключевые особенности">
+            <li>Таннер + Бейли–Пино</li>
+            <li>4 интерактивных модуля</li>
+          </ul>
+        </div>
+
+        <div class="hero-dashboard reveal reveal-delay" aria-label="Пример результата прогноза">
+          <div class="dashboard-topline">
+            <span class="dashboard-label"><span class="live-dot"></span>DEMO PREDICTION</span>
+            <span class="dashboard-id">ID · 014</span>
+          </div>
+          <div class="dashboard-main">
+            <span class="dashboard-caption">Ориентировочный конечный рост</span>
+            <div class="dashboard-number"><span id="heroHeight">178,3</span><small>см</small></div>
+            <div class="dashboard-range"><span id="heroCi">± 4,2 см</span><span class="range-track"><i style="width:67%"></i></span><span>P50–P97</span></div>
+          </div>
+          <svg class="dashboard-chart" viewBox="0 0 480 150" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#39d3c7" stop-opacity=".34"/>
+                <stop offset="100%" stop-color="#39d3c7" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 131 C55 128 76 119 103 115 S151 100 179 94 S226 73 256 64 S303 40 337 33 S398 20 472 16 L472 150 L8 150Z" fill="url(#heroChartFill)"/>
+            <path d="M8 131 C55 128 76 119 103 115 S151 100 179 94 S226 73 256 64 S303 40 337 33 S398 20 472 16" fill="none" stroke="#6ee7de" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M368 25h112M368 25v18M480 25v18" stroke="#94a9ba" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+            <circle cx="368" cy="25" r="5" fill="#0b2a42" stroke="#6ee7de" stroke-width="2.5"/>
+            <text id="heroChartTarget" x="376" y="16" fill="#c7d8e4" font-size="9" font-family="ui-monospace, monospace">TARGET 176.8</text>
+          </svg>
+          <div class="dashboard-bottom">
+            <div><span>Паспортный возраст</span><strong id="heroAge">12,0 <small>лет</small></strong></div>
+            <div><span>Зоны роста</span><strong class="teal-text" id="heroZones">открыты</strong></div>
+            <div><span>Потенциал</span><strong id="heroPotential">+27,8 <small>см</small></strong></div>
+          </div>
+          <div class="dashboard-grid" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal">
+        <article class="hero-stat">
+          <span class="stat-icon stat-icon-blue">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V8m5 10V5m5 13v-7m5 7V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <span class="stat-kicker">Учитывается</span>
+            <strong>3</strong>
+            <span>поколения родословной</span>
+          </div>
+          <small class="stat-spacer" aria-hidden="true">&nbsp;</small>
+        </article>
+        <article class="hero-stat">
+          <span class="stat-icon stat-icon-teal">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <span class="stat-kicker">Средняя погрешность</span>
+            <strong>± 4–5</strong>
+            <span>см типичный интервал</span>
+          </div>
+          <small>зависит от возраста и данных</small>
+        </article>
+        <article class="hero-stat">
+          <span class="stat-icon stat-icon-violet">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 6h6M9 18h6M9.5 10h5M9.5 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></svg>
+          </span>
+          <div>
+            <span class="stat-kicker">Технологии коррекции роста</span>
+            <strong>8+</strong>
+            <span>технологий будущего</span>
+          </div>
+          <small>от rhGH до CRISPR и биопринтинга</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="Интерактивные модули">
+      <div class="section-kicker"><span>Interactive workspace</span><i></i><span>04 модуля</span></div>
+
+      <div class="tabs" role="tablist" aria-label="Разделы платформы">
+        <button class="tab-button is-active" id="tab-calc" role="tab" aria-selected="true" aria-controls="panel-calc" tabindex="0" data-tab="calc">
+          <span class="tab-number">01</span>
+          <span class="tab-copy"><strong>Клинический калькулятор</strong><small>прогноз конечного роста</small></span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tab-button" id="tab-clinician" role="tab" aria-selected="false" aria-controls="panel-clinician" tabindex="-1" data-tab="clinician">
+          <span class="tab-number">02</span>
+          <span class="tab-copy"><strong>Ассистент врача</strong><small>Бейли–Пино без арифметических потерь</small></span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tab-button" id="tab-child" role="tab" aria-selected="false" aria-controls="panel-child" tabindex="-1" data-tab="child">
+          <span class="tab-number">03</span>
+          <span class="tab-copy"><strong>Будущий ребёнок</strong><small>Таннер + регрессия Гальтона</small></span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tab-button" id="tab-tech" role="tab" aria-selected="false" aria-controls="panel-tech" tabindex="-1" data-tab="tech">
+          <span class="tab-number">04</span>
+          <span class="tab-copy"><strong>Технологии</strong><small>каталог · детектор мифов</small></span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="tab-panels">
+        <!-- ============================================================ -->
+        <!-- 01. CLINICAL CALCULATOR                                       -->
+        <!-- ============================================================ -->
+        <section class="tab-panel is-active" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+          <div class="panel-header">
+            <div>
+              <span class="panel-eyebrow">01 / Clinical calculator</span>
+              <h2>Персональный прогноз конечного роста</h2>
+              <p>Модифицированная модель Таннера с семейными весами и поправкой на состояние эпифизарных зон.</p>
+            </div>
+            <button class="button button-soft" type="button" id="loadDemoBtn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Демо-профиль
+            </button>
+          </div>
+
+          <div class="calc-layout">
+            <form class="panel form-panel" id="growthForm" novalidate>
+              <fieldset class="form-section">
+                <legend><span class="legend-index">A</span>Пациент</legend>
+                <div class="segmented-field" role="radiogroup" aria-label="Пол пациента">
+                  <label class="segmented-option">
+                    <input type="radio" name="patientSex" value="male" checked>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="14" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m14 10 5-5m0 0h-4m4 0v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      Мальчик
+                    </span>
+                  </label>
+                  <label class="segmented-option">
+                    <input type="radio" name="patientSex" value="female">
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="10" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 15v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                      Девочка
+                    </span>
+                  </label>
+                </div>
+
+                <div class="field-grid field-grid-3">
+                  <label class="field">
+                    <span class="field-label">Паспортный возраст <em>лет</em></span>
+                    <input class="input" type="number" id="patientAge" name="patientAge" min="3" max="25" step="0.1" value="12" inputmode="decimal" required>
+                    <small class="field-hint">от 3 до 25 лет</small>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Текущий рост <em>см</em></span>
+                    <input class="input" type="number" id="patientHeight" name="patientHeight" min="70" max="230" step="0.1" value="149" inputmode="decimal" required>
+                    <small class="field-hint">без обуви</small>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Вес <em>кг</em></span>
+                    <input class="input" type="number" id="patientWeight" name="patientWeight" min="10" max="200" step="0.1" value="40" inputmode="decimal" required>
+                    <small class="field-hint" id="bmiHint">ИМТ: 18,0</small>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend><span class="legend-index">B</span>Родословная <span class="legend-note">до 3-го колена</span></legend>
+                <div class="weight-strip" aria-label="Веса родословной">
+                  <span><b>70%</b> родители</span>
+                  <span><b>20%</b> бабушки и дедушки</span>
+                  <span><b>10%</b> брат/сестра и прародители</span>
+                </div>
+
+                <div class="field-grid field-grid-2">
+                  <label class="field">
+                    <span class="field-label">Рост матери <em>см</em></span>
+                    <input class="input" type="number" id="motherHeight" name="motherHeight" min="120" max="220" step="0.1" value="165" inputmode="decimal">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Рост отца <em>см</em></span>
+                    <input class="input" type="number" id="fatherHeight" name="fatherHeight" min="120" max="230" step="0.1" value="178" inputmode="decimal">
+                  </label>
+                </div>
+
+                <div class="subsection-head">
+                  <span>Бабушки и дедушки <span class="auto-badge">пусто = авто</span></span>
+                  <button class="text-button" type="button" id="fillAveragesBtn">Заполнить средними</button>
+                </div>
+                <div class="field-grid field-grid-4">
+                  <label class="field compact">
+                    <span class="field-label">Дедушка по отцу</span>
+                    <input class="input" type="number" data-family="pgf" min="120" max="220" step="0.1" placeholder="авто 176" inputmode="decimal">
+                  </label>
+                  <label class="field compact">
+                    <span class="field-label">Бабушка по отцу</span>
+                    <input class="input" type="number" data-family="pgm" min="120" max="210" step="0.1" placeholder="авто 163" inputmode="decimal">
+                  </label>
+                  <label class="field compact">
+                    <span class="field-label">Дедушка по матери</span>
+                    <input class="input" type="number" data-family="mgf" min="120" max="220" step="0.1" placeholder="авто 176" inputmode="decimal">
+                  </label>
+                  <label class="field compact">
+                    <span class="field-label">Бабушка по матери</span>
+                    <input class="input" type="number" data-family="mgm" min="120" max="210" step="0.1" placeholder="авто 163" inputmode="decimal">
+                  </label>
+                </div>
+
+                <details class="family-extra" open>
+                  <summary>
+                    <span>Брат/сестра и прародители <span class="weight-tag">10%</span></span>
+                    <span class="summary-hint">необязательно</span>
+                  </summary>
+                  <div class="field-grid field-grid-3">
+                    <label class="field compact">
+                      <span class="field-label">Рост брата/сестры</span>
+                      <input class="input" type="number" id="siblingHeight" min="100" max="220" step="0.1" placeholder="авто 170" inputmode="decimal">
+                      <small class="field-hint">только финальный рост</small>
+                    </label>
+                    <label class="field compact">
+                      <span class="field-label">Прадедушки <em>сред.</em></span>
+                      <input class="input" type="number" id="greatGrandfathers" min="120" max="220" step="0.1" placeholder="авто 176" inputmode="decimal">
+                    </label>
+                    <label class="field compact">
+                      <span class="field-label">Прабабушки <em>сред.</em></span>
+                      <input class="input" type="number" id="greatGrandmothers" min="120" max="210" step="0.1" placeholder="авто 163" inputmode="decimal">
+                    </label>
+                  </div>
+                  <p class="inline-note">Пустые поля подставляются популяционными средними, чтобы сохранить веса 70 / 20 / 10%. Для родственника в активном росте прогноз менее точен.</p>
+                </details>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend><span class="legend-index">C</span>Эпифизарные зоны роста <span class="legend-note">главный параметр</span></legend>
+                <div class="epiphysis-options" role="radiogroup" aria-label="Состояние эпифизарных зон роста">
+                  <label class="epiphysis-option">
+                    <input type="radio" name="epiphysis" value="open" checked>
+                    <span class="epiphysis-option-inner">
+                      <span class="epiphysis-radio"></span>
+                      <span class="epiphysis-option-copy"><strong>Открыты на 100%</strong><small>полный ростовой потенциал</small></span>
+                      <span class="epiphysis-percent">×1,00</span>
+                    </span>
+                  </label>
+                  <label class="epiphysis-option">
+                    <input type="radio" name="epiphysis" value="ossification">
+                    <span class="epiphysis-option-inner">
+                      <span class="epiphysis-radio"></span>
+                      <span class="epiphysis-option-copy"><strong>Начало оссификации</strong><small>часть пластинки замещается костью</small></span>
+                      <span class="epiphysis-percent">×0,68</span>
+                    </span>
+                  </label>
+                  <label class="epiphysis-option">
+                    <input type="radio" name="epiphysis" value="closed75">
+                    <span class="epiphysis-option-inner">
+                      <span class="epiphysis-radio"></span>
+                      <span class="epiphysis-option-copy"><strong>Закрыты на 75%</strong><small>остаточный потенциал снижен</small></span>
+                      <span class="epiphysis-percent">×0,25</span>
+                    </span>
+                  </label>
+                  <label class="epiphysis-option">
+                    <input type="radio" name="epiphysis" value="synostosis">
+                    <span class="epiphysis-option-inner">
+                      <span class="epiphysis-radio"></span>
+                      <span class="epiphysis-option-copy"><strong>Полный синостоз</strong><small>зоны роста закрыты</small></span>
+                      <span class="epiphysis-percent">×0,00</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <span class="form-live-note"><span class="live-dot"></span>расчёт обновляется автоматически</span>
+              </div>
+            </form>
+
+            <div class="results-column">
+              <article class="panel result-hero" id="predictionResult" aria-live="polite">
+                <div class="result-hero-top">
+                  <span class="result-label"><span class="spark"></span>Персонализированный прогноз</span>
+                  <span class="status-chip status-chip-teal" id="stateChip">зоны роста открыты</span>
+                </div>
+                <div class="result-number-row">
+                  <div class="result-number"><span id="predictedHeight">176,9</span><small>см</small></div>
+                  <div class="result-ci">
+                    <span id="confidenceRange">± 4,2 см</span>
+                    <small>ориентировочный 80% интервал</small>
+                  </div>
+                </div>
+                <div class="result-metrics">
+                  <div><span>Остаточный потенциал</span><strong id="remainingGrowth">+27,9 <small>см</small></strong></div>
+                  <div><span>Генетический ориентир</span><strong id="geneticTarget">178,8 <small>см</small></strong></div>
+                  <div><span>ИМТ</span><strong id="bmiValue">18,0</strong></div>
+                </div>
+                <div class="result-progress" aria-hidden="true">
+                  <div class="result-progress-labels"><span>достигнуто</span><span id="attainedPercent">84%</span></div>
+                  <span class="progress-track"><i id="attainedBar" style="width:84%"></i></span>
+                </div>
+                <p class="result-note" id="calcNote">Прогноз учитывает возраст, текущий рост, семейный анамнез и состояние зон роста.</p>
+                <div class="result-actions">
+                  <button class="text-button" type="button" data-scroll-to="methodology">Методика и ограничения</button>
+                  <button class="text-button" type="button" id="copyResultBtn">Скопировать результат</button>
+                </div>
+              </article>
+
+              <div class="result-visual-grid">
+                <article class="panel epiphysis-card">
+                  <div class="card-heading">
+                    <div><span class="card-eyebrow">Skeletal biology</span><h3>Эпифизарная пластинка</h3></div>
+                    <span class="mini-tag" id="epiphysisFactor">потенциал 100%</span>
+                  </div>
+                  <div class="epiphysis-open-wrap">
+                    <span class="epiphysis-figure" id="epiphysisSvg" aria-hidden="true"></span>
+                    <button class="epiphysis-open" type="button" id="epiphysisOpen" aria-label="Открыть схему эпифизарной пластинки на весь экран"></button>
+                    <span class="epiphysis-open-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      на весь экран
+                    </span>
+                  </div>
+                  <div class="epiphysis-legend">
+                    <span><i class="legend-bone"></i>кость</span>
+                    <span><i class="legend-cartilage"></i>хрящ</span>
+                    <span><i class="legend-zone"></i>зона роста</span>
+                  </div>
+                  <p class="card-footnote" id="epiphysisCaption">Открытая зона роста: хондроциты делятся и обеспечивают линейный рост кости.</p>
+                </article>
+
+                <article class="panel chart-card">
+                  <div class="card-heading">
+                    <div><span class="card-eyebrow">Trajectory</span><h3>Кривая роста</h3></div>
+                    <span class="mini-tag mini-tag-blue">3–20 лет</span>
+                  </div>
+                  <div class="growth-chart" id="growthChart" role="img" aria-label="График прогноза роста"></div>
+                  <div class="chart-legend">
+                    <span><i class="dot dot-teal"></i>прогноз</span>
+                    <span><i class="dot dot-blue"></i>P50</span>
+                    <span><i class="dot dot-dashed"></i>P3–P97</span>
+                  </div>
+                </article>
+              </div>
+
+              <article class="panel breakdown-card">
+                <div class="card-heading">
+                  <div><span class="card-eyebrow">Explainability</span><h3>Из чего складывается прогноз</h3></div>
+                  <button class="info-button" type="button" aria-label="Пояснение к расчёту" data-tooltip="Это ориентировочная модель. Итоговый рост = текущий рост + остаточный потенциал, скорректированный по состоянию зон роста.">i</button>
+                </div>
+                <div class="breakdown-list" id="breakdownList"></div>
+                <div class="breakdown-formula">
+                  <span>Формула:</span>
+                  <code>H<sub>final</sub> = H<sub>now</sub> + (H<sub>model</sub> − H<sub>now</sub>) × K<sub>epiphysis</sub></code>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 02. CLINICIAN ASSISTANT                                      -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="panel-clinician" role="tabpanel" aria-labelledby="tab-clinician" hidden>
+          <div class="panel-header">
+            <div>
+              <span class="panel-eyebrow">02 / Clinical decision support</span>
+              <h2>Ассистент врача: Бейли–Пино</h2>
+              <p>Интерполяция табличных коэффициентов, классификация темпа созревания и сравнение с ручным расчётом — чтобы арифметика не искажала клиническую оценку.</p>
+            </div>
+            <span class="panel-badge">Bone age · Greulich–Pyle</span>
+          </div>
+
+          <div class="calc-layout calc-layout-clinician">
+            <form class="panel form-panel" id="clinicianForm" novalidate>
+              <fieldset class="form-section">
+                <legend><span class="legend-index">A</span>Данные рентгенограммы</legend>
+                <div class="segmented-field" role="radiogroup" aria-label="Пол пациента">
+                  <label class="segmented-option">
+                    <input type="radio" name="clinicianSex" value="male" checked>
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="14" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m14 10 5-5m0 0h-4m4 0v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      Мальчик
+                    </span>
+                  </label>
+                  <label class="segmented-option">
+                    <input type="radio" name="clinicianSex" value="female">
+                    <span>
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="10" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 15v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                      Девочка
+                    </span>
+                  </label>
+                </div>
+                <div class="field-grid field-grid-2">
+                  <label class="field">
+                    <span class="field-label">Паспортный возраст <em>лет</em></span>
+                    <input class="input" type="number" id="clinicianAge" min="3" max="25" step="0.1" value="12" inputmode="decimal" required>
+                    <small class="field-hint">хронологический возраст</small>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Костный возраст <em>лет</em></span>
+                    <input class="input" type="number" id="boneAge" min="5" max="19" step="0.1" value="12.4" inputmode="decimal" required>
+                    <small class="field-hint">по левой кисти и запястью</small>
+                  </label>
+                </div>
+                <label class="field">
+                  <span class="field-label">Текущий рост <em>см</em></span>
+                  <input class="input" type="number" id="clinicianHeight" min="70" max="230" step="0.1" value="149" inputmode="decimal" required>
+                  <small class="field-hint">измерение без обуви, желательно утром</small>
+                </label>
+                <div class="formula-callout">
+                  <span class="formula-callout-label">Метод</span>
+                  <code>Прогноз = текущий рост ÷ (% достигнутой взрослой высоты / 100)</code>
+                  <p>Сначала интерполируются табличные проценты Бейли–Пино, затем вносится поправка на темп созревания.</p>
+                </div>
+              </fieldset>
+              <div class="form-actions">
+                <span class="form-live-note"><span class="live-dot"></span>расчёт обновляется автоматически</span>
+              </div>
+            </form>
+
+            <div class="results-column">
+              <article class="panel clinician-result" aria-live="polite">
+                <div class="result-hero-top">
+                  <span class="result-label"><span class="spark"></span>Bayley–Pinneau</span>
+                  <span class="status-chip" id="maturationChip">нормальное созревание</span>
+                </div>
+                <div class="clinician-top-grid">
+                  <div class="gauge-wrap">
+                    <svg class="gauge" viewBox="0 0 180 180" role="img" aria-label="Процент достигнутой взрослой высоты">
+                      <circle class="gauge-track" cx="90" cy="90" r="68"></circle>
+                      <circle class="gauge-progress" id="gaugeProgress" cx="90" cy="90" r="68" pathLength="100"></circle>
+                      <text x="90" y="83" text-anchor="middle" class="gauge-value" id="gaugeValue">84,0%</text>
+                      <text x="90" y="103" text-anchor="middle" class="gauge-label">достигнуто</text>
+                    </svg>
+                  </div>
+                  <div class="clinician-main">
+                    <span class="big-label">Прогноз конечного роста</span>
+                    <div class="result-number"><span id="bpPrediction">177,4</span><small>см</small></div>
+                    <div class="bp-ci"><span id="bpRange">± 4,0 см</span><span class="bp-sep"></span><span id="bpRemaining">+28,4 см</span></div>
+                    <div class="maturity-detail" id="maturityDetail">Костный возраст соответствует паспортному.</div>
+                  </div>
+                </div>
+                <div class="result-metrics result-metrics-3">
+                  <div><span>Костный возраст</span><strong id="bpBoneAge">12,0 <small>лет</small></strong></div>
+                  <div><span>Δ кость − паспорт</span><strong id="bpDelta">0,0 <small>года</small></strong></div>
+                  <div><span>Тип таблиц</span><strong id="bpTableType">средние</strong></div>
+                </div>
+                <p class="result-note" id="bpNote">Костный возраст в пределах ±1 года от паспортного — используется средняя таблица.</p>
+              </article>
+
+              <article class="panel comparison-card">
+                <div class="card-heading">
+                  <div><span class="card-eyebrow">Error minimization</span><h3>Ручной расчёт vs цифровой</h3></div>
+                  <span class="mini-tag mini-tag-teal">Δ арифметики</span>
+                </div>
+                <div class="comparison-grid">
+                  <div class="comparison-item comparison-manual">
+                    <span class="comparison-label">Ручной метод</span>
+                    <strong id="manualPrediction">176,9 см</strong>
+                    <small>округление до целого года и 0,5 см</small>
+                    <span class="comparison-bar"><i id="manualBar" style="width:94%"></i></span>
+                  </div>
+                  <div class="comparison-item comparison-digital">
+                    <span class="comparison-label">Цифровой метод</span>
+                    <strong id="digitalPrediction">177,4 см</strong>
+                    <small>точная интерполяция + поправка</small>
+                    <span class="comparison-bar"><i id="digitalBar" style="width:96%"></i></span>
+                  </div>
+                </div>
+                <div class="delta-banner">
+                  <span class="delta-icon">Δ</span>
+                  <p><strong id="errorReduction">Арифметическая погрешность снижена на 0,5 см</strong><br><span id="errorPercent">0,3% от прогноза · ручное округление вверх</span></p>
+                </div>
+              </article>
+
+              <article class="panel bp-table-card">
+                <div class="card-heading">
+                  <div><span class="card-eyebrow">Reference table</span><h3>Табличные коэффициенты</h3></div>
+                  <button class="text-button" type="button" id="toggleTableBtn" aria-expanded="false">Показать таблицу</button>
+                </div>
+                <div class="bp-table-wrap" id="bpTableWrap" hidden>
+                  <table class="bp-table">
+                    <thead><tr><th>Костный возраст</th><th>% взрослой высоты</th><th>Поправка темпа</th><th>Итоговый %</th></tr></thead>
+                    <tbody id="bpTableBody"></tbody>
+                  </table>
+                </div>
+                <div class="bp-chart" id="bpChart" role="img" aria-label="Кривая достигнутой взрослой высоты по костному возрасту"></div>
+                <p class="card-footnote">Показаны соседние табличные точки. Проценты — адаптированный демонстрационный набор на основе средних таблиц Бейли–Пино; поправка темпа — 1,5 п.п. на год расхождения сверх ±1 года.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 03. FUTURE CHILD                                             -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="panel-child" role="tabpanel" aria-labelledby="tab-child" hidden>
+          <div class="panel-header">
+            <div>
+              <span class="panel-eyebrow">03 / Prospective height</span>
+              <h2>Прогноз роста будущего ребёнка</h2>
+              <p>Семейная модель Таннера с вкладом обоих поколений и поправкой на регрессию к популяционному среднему — эффект Гальтона.</p>
+            </div>
+            <span class="panel-badge">Tanner · Galton regression</span>
+          </div>
+
+          <div class="child-layout">
+            <form class="panel form-panel child-form" id="childForm" novalidate>
+              <fieldset class="form-section">
+                <legend><span class="legend-index">A</span>Родители</legend>
+                <div class="field-grid field-grid-2">
+                  <label class="field">
+                    <span class="field-label">Рост матери <em>см</em></span>
+                    <input class="input" type="number" id="childMother" min="120" max="220" step="0.1" value="165" inputmode="decimal">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Рост отца <em>см</em></span>
+                    <input class="input" type="number" id="childFather" min="120" max="230" step="0.1" value="180" inputmode="decimal">
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="form-section">
+                <legend><span class="legend-index">B</span>Бабушки и дедушки <span class="legend-note">необязательно</span></legend>
+                <div class="field-grid field-grid-4">
+                  <label class="field compact">
+                    <span class="field-label">Дедушка по отцу</span>
+                    <input class="input" type="number" data-child-family="pgf" min="120" max="220" step="0.1" placeholder="авто 176" inputmode="decimal">
+                  </label>
+                  <label class="field compact">
+                    <span class="field-label">Бабушка по отцу</span>
+                    <input class="input" type="number" data-child-family="pgm" min="120" max="210" step="0.1" placeholder="авто 163" inputmode="decimal">
+                  </label>
+                  <label class="field compact">
+                    <span class="field-label">Дедушка по матери</span>
+                    <input class="input" type="number" data-child-family="mgf" min="120" max="220" step="0.1" placeholder="авто 176" inputmode="decimal">
+                  </label>
+                  <label class="field compact">
+                    <span class="field-label">Бабушка по матери</span>
+                    <input class="input" type="number" data-child-family="mgm" min="120" max="210" step="0.1" placeholder="авто 163" inputmode="decimal">
+                  </label>
+                </div>
+                <p class="inline-note">Пустые поля автоматически заменяются популяционными средними. Вклад бабушек и дедушек — 20% семейного ориентира.</p>
+              </fieldset>
+              <div class="formula-callout">
+                <span class="formula-callout-label">Гальтон</span>
+                <code>H<sub>child</sub> = μ + 0,88 × (H<sub>family</sub> − μ)</code>
+                <p>μ — популяционное среднее. Коэффициент 0,88 отражает регрессию крайних семейных значений к среднему.</p>
+              </div>
+              <div class="form-actions">
+                <span class="form-live-note"><span class="live-dot"></span>расчёт обновляется автоматически</span>
+              </div>
+            </form>
+
+            <div class="child-results">
+              <div class="child-prediction-grid">
+                <article class="panel child-prediction child-boy" aria-live="polite">
+                  <div class="child-topline">
+                    <span class="child-icon">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="14" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m14 10 5-5m0 0h-4m4 0v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>Мальчик</span>
+                    <span class="mini-tag mini-tag-blue" id="boyPercentile">P58</span>
+                  </div>
+                  <div class="child-number"><span id="boyPrediction">179,1</span><small>см</small></div>
+                  <div class="child-range" id="boyRange">80% интервал: 173,6–184,6 см</div>
+                  <div class="child-meta">
+                    <div><span>Таннер</span><strong id="boyTanner">178,2 см</strong></div>
+                    <div><span>Регрессия</span><strong id="boyRegression">−0,6 см</strong></div>
+                  </div>
+                </article>
+                <article class="panel child-prediction child-girl" aria-live="polite">
+                  <div class="child-topline">
+                    <span class="child-icon">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="10" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M12 15v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>Девочка</span>
+                    <span class="mini-tag mini-tag-rose" id="girlPercentile">P63</span>
+                  </div>
+                  <div class="child-number"><span id="girlPrediction">166,2</span><small>см</small></div>
+                  <div class="child-range" id="girlRange">80% интервал: 160,7–171,7 см</div>
+                  <div class="child-meta">
+                    <div><span>Таннер</span><strong id="girlTanner">165,5 см</strong></div>
+                    <div><span>Регрессия</span><strong id="girlRegression">+0,2 см</strong></div>
+                  </div>
+                </article>
+              </div>
+
+              <article class="panel distribution-card">
+                <div class="card-heading">
+                  <div><span class="card-eyebrow">Probability distribution</span><h3>Нормальное распределение роста</h3></div>
+                  <span class="mini-tag mini-tag-violet">Гаусс</span>
+                </div>
+                <div class="distribution-chart" id="distributionChart" role="img" aria-label="Кривые нормального распределения прогноза роста мальчика и девочки"></div>
+                <div class="distribution-legend">
+                  <span><i class="dot dot-blue"></i>мальчик · μ <b id="boyMeanLegend">179,1</b></span>
+                  <span><i class="dot dot-rose"></i>девочка · μ <b id="girlMeanLegend">166,2</b></span>
+                </div>
+                <div class="probability-notes" id="probabilityNotes"></div>
+              </article>
+
+              <article class="panel regression-card">
+                <div class="regression-graphic" aria-hidden="true">
+                  <span class="regression-axis"></span>
+                  <span class="regression-point regression-point-a"></span>
+                  <span class="regression-point regression-point-b"></span>
+                  <span class="regression-slope"></span>
+                  <span class="regression-mean"></span>
+                </div>
+                <div>
+                  <span class="card-eyebrow">Galton's law</span>
+                  <h3>Почему прогноз не равен простому среднему родителей</h3>
+                  <p>Средний рост детей крайних по росту родителей смещается к середине популяции. Модель применяет коэффициент 0,88: очень высокие семейные прогнозы немного снижаются, очень низкие — повышаются.</p>
+                  <div class="shift-row">
+                    <div><span>Без регрессии, мальчик</span><strong id="boyRaw">179,8 см</strong></div>
+                    <div><span>С регрессией</span><strong id="boyShift">179,1 см</strong></div>
+                    <div><span>Сдвиг</span><strong class="teal-text" id="boyShiftDelta">−0,7 см</strong></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 04. TECHNOLOGY & SURVEY                                      -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="panel-tech" role="tabpanel" aria-labelledby="tab-tech" hidden>
+          <div class="panel-header">
+            <div>
+              <span class="panel-eyebrow">04 / Horizon scanning</span>
+              <h2>Биотехнологии роста</h2>
+              <p>От доказанных методов до исследовательского горизонта. Статус, механизм и этические границы — без обещаний «таблетки от роста».</p>
+            </div>
+            <span class="panel-badge">TRL · evidence-aware</span>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="filter-chips" role="group" aria-label="Фильтр технологий">
+              <button class="chip is-active" type="button" data-tech-filter="all">Все <span>8</span></button>
+              <button class="chip" type="button" data-tech-filter="now">Доступно сейчас</button>
+              <button class="chip" type="button" data-tech-filter="trial">Клинические исследования</button>
+              <button class="chip" type="button" data-tech-filter="horizon">Перспективные</button>
+            </div>
+            <span class="catalog-count" id="techCount">8 технологий</span>
+          </div>
+          <div class="tech-grid" id="techGrid"></div>
+
+          <div class="myth-section">
+            <div class="myth-head">
+              <div>
+                <span class="panel-eyebrow">Myth detector</span>
+                <h2>Проверьте утверждение</h2>
+                <p>Выберите вердикт: миф это или научно обоснованное утверждение. После ответа появится объяснение.</p>
+              </div>
+              <div class="myth-score">
+                <span>Ваш счёт</span>
+                <strong id="mythScore">0 / 5</strong>
+                <button class="text-button" type="button" id="mythReset">Сбросить</button>
+              </div>
+            </div>
+            <div class="myth-grid" id="mythGrid"></div>
+          </div>
+
+          <section class="methodology-section" id="methodology">
+            <div class="methodology-head">
+              <div>
+                <span class="panel-eyebrow">Methodology & sources</span>
+                <h2>Научная рамка и ограничения</h2>
+                <p>Мы показываем модель как инструмент обучения и поддержки диалога, а не как самостоятельный медицинский вывод.</p>
+              </div>
+              <span class="method-badge">v1.0</span>
+            </div>
+            <div class="methodology-grid">
+              <details class="method-accordion" id="modelDetails" open>
+                <summary>Что именно рассчитывает модель <span>+</span></summary>
+                <div>
+                  <p><strong>Модуль 1.</strong> Семейный ориентир объединяет средний родительский рост Таннера (70%), ориентир по двум линиям бабушек и дедушек (20%) и поправку по брату/сестре и прародителям (10%). Пустые поля заменяются средними, поэтому веса не перераспределяются. Затем прогноз от текущего роста смешивается с семейным ориентиром, а остаточный потенциал умножается на коэффициент состояния эпифиза.</p>
+                  <p><strong>Модуль 2.</strong> Используются табличные проценты достигнутой взрослой высоты по костному возрасту. Для ускоренного или замедленного темпа применяется поправка 1,5 п.п. на год расхождения сверх ±1 года (максимум ±4 п.п.). Это демонстрационная аппроксимация, а не замена оригинальным таблицам Бейли–Пино.</p>
+                  <p><strong>Модуль 3.</strong> Формула Таннера для мальчика: (рост отца + рост матери + 13) / 2; для девочки: (рост отца + рост матери − 13) / 2. Далее семейный ориентир смешивается с линией бабушек/дедушек и применяется регрессия Гальтона с коэффициентом 0,88.</p>
+                </div>
+              </details>
+              <details class="method-accordion">
+                <summary>Границы применимости <span>+</span></summary>
+                <div>
+                  <p>Модель не диагностирует дефицит гормона роста, преждевременное половое развитие, синдромальные формы низкорослости или другие состояния. Она не учитывает этнические, региональные и лабораторные особенности, сопутствующие болезни, лечение, питание, темп пубертата и индивидуальную скорость роста.</p>
+                  <p>Особую осторожность следует соблюдать при синдроме Тернера, Нунан, ахондроплазии, SHOX-дефиците, тяжёлой хронической патологии, а также на фоне терапии гормоном роста или аналогами ГнРГ. Для этих групп нужны специализированные кривые и очная оценка.</p>
+                </div>
+              </details>
+              <details class="method-accordion">
+                <summary>Интерпретация интервалов <span>+</span></summary>
+                <div>
+                  <p>Показанный интервал — ориентировочный 80% диапазон неопределённости модели, а не гарантия. Он расширяется у младших детей и при неполных данных. Точность Бейли–Пино в литературе обычно описывается как ±3–5 см у здоровых детей, но зависит от возраста, пола, качества костного возраста и клинического контекста.</p>
+                </div>
+              </details>
+              <details class="method-accordion">
+                <summary>Источники <span>+</span></summary>
+                <div class="source-list">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/14918032/" target="_blank" rel="noopener">Bayley N., Pinneau S. R. Tables for predicting adult height from skeletal age. J Pediatr. 1952.</a>
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/13967075/" target="_blank" rel="noopener">Tanner J. M. et al. Growth at adolescence: clinical and statistical aspects. 1962.</a>
+                  <a href="https://www.who.int/tools/child-growth-standards" target="_blank" rel="noopener">WHO Child Growth Standards. Length/height-for-age.</a>
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/33197597/" target="_blank" rel="noopener">Savarirayan R. et al. Once-daily vosoritide in children with achondroplasia. NEJM. 2020.</a>
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/32668170/" target="_blank" rel="noopener">Greulich W. W., Pyle S. I. Radiographic Atlas of Skeletal Development of the Hand and Wrist.</a>
+                  <a href="https://www.fda.gov/drugs" target="_blank" rel="noopener">FDA / EMA — regulatory information on growth-related therapies.</a>
+                </div>
+              </details>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <p class="page-disclaimer">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span><strong>Дисклеймер.</strong> Прототип системы поддержки принятия врачебных решений (СППВР). Не заменяет очную консультацию врача-эндокринолога.</span>
+  </p>
+
+  <dialog class="modal tech-modal" id="techDialog" aria-labelledby="techDialogTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="panel-eyebrow" id="techDialogKicker">Technology profile</span>
+          <h3 id="techDialogTitle">Технология</h3>
+          <p id="techDialogSubtitle"></p>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-dialog="techDialog" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="techDialogBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal epiphysis-dialog" id="epiphysisDialog" aria-labelledby="epiphysisDialogTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="panel-eyebrow">Skeletal biology</span>
+          <h3 id="epiphysisDialogTitle">Эпифизарная пластинка</h3>
+        </div>
+        <div class="epiphysis-dialog-actions">
+          <span class="mini-tag" id="epiphysisDialogFactor">потенциал 100%</span>
+          <button class="icon-button modal-close" type="button" data-close-dialog="epiphysisDialog" aria-label="Закрыть схему">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body epiphysis-dialog-body">
+        <div class="epiphysis-dialog-figure" id="epiphysisDialogFigure"></div>
+        <div class="epiphysis-legend">
+          <span><i class="legend-bone"></i>кость</span>
+          <span><i class="legend-cartilage"></i>хрящ</span>
+          <span><i class="legend-zone"></i>зона роста</span>
+        </div>
+        <p class="card-footnote epiphysis-dialog-caption" id="epiphysisDialogCaption">Открытая зона роста: хондроциты делятся и обеспечивают линейный рост кости.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
