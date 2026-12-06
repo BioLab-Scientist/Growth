@@ -233,7 +233,7 @@
                 <div class="weight-strip" aria-label="Веса родословной">
                   <span><b>70%</b> родители</span>
                   <span><b>20%</b> бабушки и дедушки</span>
-                  <span><b>10%</b> брат/сестра и прародители</span>
+                  <span><b>10%</b> прародители</span>
                 </div>
 
                 <div class="field-grid field-grid-2">
@@ -272,15 +272,10 @@
 
                 <details class="family-extra" open>
                   <summary>
-                    <span>Брат/сестра и прародители <span class="weight-tag">10%</span></span>
+                    <span>Прародители <span class="weight-tag">10%</span></span>
                     <span class="summary-hint">необязательно</span>
                   </summary>
-                  <div class="field-grid field-grid-3">
-                    <label class="field compact">
-                      <span class="field-label">Рост брата/сестры</span>
-                      <input class="input" type="number" id="siblingHeight" min="100" max="220" step="0.1" placeholder="авто 170" inputmode="decimal">
-                      <small class="field-hint">только финальный рост</small>
-                    </label>
+                  <div class="field-grid field-grid-2">
                     <label class="field compact">
                       <span class="field-label">Прадедушки <em>сред.</em></span>
                       <input class="input" type="number" id="greatGrandfathers" min="120" max="220" step="0.1" placeholder="авто 176" inputmode="decimal">
@@ -290,7 +285,7 @@
                       <input class="input" type="number" id="greatGrandmothers" min="120" max="210" step="0.1" placeholder="авто 163" inputmode="decimal">
                     </label>
                   </div>
-                  <p class="inline-note">Пустые поля подставляются популяционными средними, чтобы сохранить веса 70 / 20 / 10%. Для родственника в активном росте прогноз менее точен.</p>
+                  <p class="inline-note">Пустые поля подставляются популяционными средними, чтобы сохранить веса 70 / 20 / 10%.</p>
                 </details>
               </fieldset>
 
@@ -330,6 +325,7 @@
                     </span>
                   </label>
                 </div>
+                <p class="epiphysis-caption" id="epiphysisCaption">Открытая зона роста: хондроциты делятся и обеспечивают линейный рост кости.</p>
               </fieldset>
 
               <div class="form-actions">
@@ -367,38 +363,19 @@
               </article>
 
               <div class="result-visual-grid">
-                <article class="panel epiphysis-card">
-                  <div class="card-heading">
-                    <div><span class="card-eyebrow">Skeletal biology</span><h3>Эпифизарная пластинка</h3></div>
-                    <span class="mini-tag" id="epiphysisFactor">потенциал 100%</span>
-                  </div>
-                  <div class="epiphysis-open-wrap">
-                    <span class="epiphysis-figure" id="epiphysisSvg" aria-hidden="true"></span>
-                    <button class="epiphysis-open" type="button" id="epiphysisOpen" aria-label="Открыть схему эпифизарной пластинки на весь экран"></button>
-                    <span class="epiphysis-open-hint" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      на весь экран
-                    </span>
-                  </div>
-                  <div class="epiphysis-legend">
-                    <span><i class="legend-bone"></i>кость</span>
-                    <span><i class="legend-cartilage"></i>хрящ</span>
-                    <span><i class="legend-zone"></i>зона роста</span>
-                  </div>
-                  <p class="card-footnote" id="epiphysisCaption">Открытая зона роста: хондроциты делятся и обеспечивают линейный рост кости.</p>
-                </article>
-
                 <article class="panel chart-card">
                   <div class="card-heading">
                     <div><span class="card-eyebrow">Trajectory</span><h3>Кривая роста</h3></div>
                     <span class="mini-tag mini-tag-blue">3–20 лет</span>
                   </div>
-                  <div class="growth-chart" id="growthChart" role="img" aria-label="График прогноза роста"></div>
+                  <div class="growth-chart" id="growthChart" role="group" aria-label="График прогноза роста с измерением по возрасту"></div>
                   <div class="chart-legend">
                     <span><i class="dot dot-teal"></i>прогноз</span>
                     <span><i class="dot dot-blue"></i>P50</span>
                     <span><i class="dot dot-dashed"></i>P3–P97</span>
                   </div>
+                  <p class="chart-hint" id="chartHint">Наведите на график или используйте ← →, чтобы измерить значения по возрасту.</p>
+                  <span class="sr-only" id="chartReadout" aria-live="polite"></span>
                 </article>
               </div>
 
@@ -734,7 +711,7 @@
               <details class="method-accordion" id="modelDetails" open>
                 <summary>Что именно рассчитывает модель <span>+</span></summary>
                 <div>
-                  <p><strong>Модуль 1.</strong> Семейный ориентир объединяет средний родительский рост Таннера (70%), ориентир по двум линиям бабушек и дедушек (20%) и поправку по брату/сестре и прародителям (10%). Пустые поля заменяются средними, поэтому веса не перераспределяются. Затем прогноз от текущего роста смешивается с семейным ориентиром, а остаточный потенциал умножается на коэффициент состояния эпифиза.</p>
+                  <p><strong>Модуль 1.</strong> Семейный ориентир объединяет средний родительский рост Таннера (70%), ориентир по двум линиям бабушек и дедушек (20%) и поправку по прародителям (10%). Пустые поля заменяются средними, поэтому веса не перераспределяются. Затем прогноз от текущего роста смешивается с семейным ориентиром, а остаточный потенциал умножается на коэффициент состояния эпифиза.</p>
                   <p><strong>Модуль 2.</strong> Используются табличные проценты достигнутой взрослой высоты по костному возрасту. Для ускоренного или замедленного темпа применяется поправка 1,5 п.п. на год расхождения сверх ±1 года (максимум ±4 п.п.). Это демонстрационная аппроксимация, а не замена оригинальным таблицам Бейли–Пино.</p>
                   <p><strong>Модуль 3.</strong> Формула Таннера для мальчика: (рост отца + рост матери + 13) / 2; для девочки: (рост отца + рост матери − 13) / 2. Далее семейный ориентир смешивается с линией бабушек/дедушек и применяется регрессия Гальтона с коэффициентом 0,88.</p>
                 </div>
@@ -788,32 +765,6 @@
         </button>
       </div>
       <div class="modal-body" id="techDialogBody"></div>
-    </div>
-  </dialog>
-
-  <dialog class="modal epiphysis-dialog" id="epiphysisDialog" aria-labelledby="epiphysisDialogTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="panel-eyebrow">Skeletal biology</span>
-          <h3 id="epiphysisDialogTitle">Эпифизарная пластинка</h3>
-        </div>
-        <div class="epiphysis-dialog-actions">
-          <span class="mini-tag" id="epiphysisDialogFactor">потенциал 100%</span>
-          <button class="icon-button modal-close" type="button" data-close-dialog="epiphysisDialog" aria-label="Закрыть схему">
-            <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="modal-body epiphysis-dialog-body">
-        <div class="epiphysis-dialog-figure" id="epiphysisDialogFigure"></div>
-        <div class="epiphysis-legend">
-          <span><i class="legend-bone"></i>кость</span>
-          <span><i class="legend-cartilage"></i>хрящ</span>
-          <span><i class="legend-zone"></i>зона роста</span>
-        </div>
-        <p class="card-footnote epiphysis-dialog-caption" id="epiphysisDialogCaption">Открытая зона роста: хондроциты делятся и обеспечивают линейный рост кости.</p>
-      </div>
     </div>
   </dialog>
 

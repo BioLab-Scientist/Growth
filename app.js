@@ -235,7 +235,6 @@ const FAMILY_DEFAULTS = {
   pgm: 163,
   mgf: 176,
   mgm: 163,
-  sibling: 170,
   greatGrandfathers: 176,
   greatGrandmothers: 163,
 };
@@ -528,7 +527,6 @@ function readGrowthData() {
   const grandparentTarget = (paternalLineTarget + maternalLineTarget) / 2;
 
   const extendedValues = [
-    optionalFamilyValue('#siblingHeight', FAMILY_DEFAULTS.sibling),
     optionalFamilyValue('#greatGrandfathers', FAMILY_DEFAULTS.greatGrandfathers),
     optionalFamilyValue('#greatGrandmothers', FAMILY_DEFAULTS.greatGrandmothers),
   ];
@@ -575,7 +573,7 @@ function readGrowthData() {
 
   const autoFields = [
     '[data-family="pgf"]', '[data-family="pgm"]', '[data-family="mgf"]', '[data-family="mgm"]',
-    '#siblingHeight', '#greatGrandfathers', '#greatGrandmothers',
+    '#greatGrandfathers', '#greatGrandmothers',
   ].filter((selector) => {
     const input = document.querySelector(selector);
     return !input || !input.value;
@@ -639,15 +637,10 @@ function renderGrowth(result) {
   $('#attainedBar').style.width = `${clamp(result.attainedPercent, 0, 100)}%`;
   $('#calcNote').textContent = growthInterpretation(result);
   setStatusChip($('#stateChip'), result.state.chip, result.state.tone);
-  $('#epiphysisFactor').textContent = result.state.short;
   $('#epiphysisCaption').textContent = result.state.caption;
 
   const bmiHint = $('#bmiHint');
   if (bmiHint) bmiHint.textContent = `ИМТ: ${fmt(result.bmi)}`;
-
-  const epiphysisFigure = $('#epiphysisSvg');
-  if (epiphysisFigure) epiphysisFigure.innerHTML = buildEpiphysisSvg(result.epiphysis);
-  syncEpiphysisDialog(result);
 
   renderGrowthChart(result);
   renderGrowthBreakdown(result);
@@ -694,7 +687,6 @@ function loadGrowthDemo() {
   $('#motherHeight').value = GROWTH_DEFAULTS.mother;
   $('#fatherHeight').value = GROWTH_DEFAULTS.father;
   $$('#growthForm [data-family]').forEach((input) => { input.value = ''; });
-  $('#siblingHeight').value = '';
   $('#greatGrandfathers').value = '';
   $('#greatGrandmothers').value = '';
   $$('#growthForm .input').forEach((input) => input.classList.remove('is-invalid'));
@@ -709,115 +701,6 @@ function fillFamilyAverages() {
   });
   updateGrowth(true);
   showToast('В поля подставлены популяционные средние.');
-}
-
-/* ============================================================
-   Epiphyseal plate illustration
-   ============================================================ */
-
-function plateSvg(y, state) {
-  const left = 112;
-  const width = 96;
-  let content = '';
-
-  if (state === 'open') {
-    content += `<rect x="${left}" y="${y - 5}" width="${width}" height="10" rx="5" class="epi-cartilage epi-pulse"/>`;
-    for (let row = 0; row < 2; row += 1) {
-      for (let i = 0; i < 7; i += 1) {
-        content += `<circle cx="${left + 13 + i * 12}" cy="${y - 1.5 + row * 3.5}" r="1.35" fill="var(--surface)" opacity="${row === 0 ? 0.52 : 0.3}"/>`;
-      }
-    }
-    content += `<rect x="${left + 8}" y="${y - 7}" width="2" height="14" rx="1" class="epi-zone" opacity=".5"/>`;
-    content += `<rect x="${left + width - 10}" y="${y - 7}" width="2" height="14" rx="1" class="epi-zone" opacity=".5"/>`;
-  } else if (state === 'ossification') {
-    content += `<rect x="${left}" y="${y - 2.5}" width="${width}" height="5" rx="2.5" class="epi-cartilage"/>`;
-    [0.2, 0.38, 0.58, 0.76].forEach((position, index) => {
-      content += `<rect x="${left + width * position}" y="${y - 5}" width="${6 + (index % 2) * 3}" height="10" rx="2" class="epi-fused"/>`;
-    });
-    content += `<rect x="${left + width * 0.47}" y="${y - 5.5}" width="5" height="11" rx="2" class="epi-zone"/>`;
-  } else if (state === 'closed75') {
-    content += `<rect x="${left}" y="${y - 1.8}" width="${width}" height="3.6" rx="1.8" class="epi-fused"/>`;
-    content += `<rect x="${left + width * 0.16}" y="${y - 3.5}" width="13" height="7" rx="2.5" class="epi-zone" opacity=".85"/>`;
-    content += `<rect x="${left + width * 0.69}" y="${y - 3.5}" width="12" height="7" rx="2.5" class="epi-zone" opacity=".7"/>`;
-    content += `<path d="M${left + 37} ${y - 6}v12M${left + 66} ${y - 6}v12" stroke="var(--epi-bone-line)" stroke-width="1" opacity=".55"/>`;
-  } else {
-    content += `<rect x="${left}" y="${y - 2}" width="${width}" height="4" rx="2" class="epi-fused"/>`;
-    content += `<path d="M${left + 7} ${y}H${left + width - 7}" stroke="var(--epi-bone-line)" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>`;
-    content += `<path d="M${left + width / 2 - 9} ${y - 8}l9 8-9 8" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".45"/>`;
-  }
-  return content;
-}
-
-function buildEpiphysisSvg(stateKey, idPrefix = 'epi') {
-  const state = EPIPHYSIS_STATES[stateKey] || EPIPHYSIS_STATES.open;
-  const plateTop = plateSvg(56, stateKey);
-  const plateBottom = plateSvg(165, stateKey);
-  const factorText = state.factor === 1 ? '100%' : `${Math.round(state.factor * 100)}%`;
-  return `
-    <svg viewBox="0 0 320 224" role="img" aria-label="Схема эпифизарной пластинки: ${state.label}">
-      <defs>
-        <linearGradient id="${idPrefix}BoneGradient" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="var(--epi-bone)"/>
-          <stop offset="50%" stop-color="color-mix(in srgb, var(--epi-bone) 82%, white)"/>
-          <stop offset="100%" stop-color="var(--epi-bone)"/>
-        </linearGradient>
-      </defs>
-      <rect x="126" y="48" width="68" height="126" rx="16" class="epi-bone" fill="url(#${idPrefix}BoneGradient)"/>
-      <rect x="140" y="68" width="40" height="86" rx="13" class="epi-marrow"/>
-      <rect x="104" y="14" width="112" height="38" rx="17" class="epi-bone"/>
-      <rect x="104" y="170" width="112" height="38" rx="17" class="epi-bone"/>
-      <rect x="122" y="24" width="76" height="15" rx="7.5" class="epi-marrow"/>
-      <rect x="122" y="183" width="76" height="15" rx="7.5" class="epi-marrow"/>
-      ${plateTop}
-      ${plateBottom}
-      <path d="M206 52h13" class="epi-callout"/>
-      <circle cx="219" cy="52" r="1.7" fill="var(--teal)"/>
-      <text x="226" y="55" class="epi-label-strong">зона роста</text>
-      <path d="M206 33h13" class="epi-callout"/>
-      <circle cx="219" cy="33" r="1.7" fill="var(--muted)"/>
-      <text x="226" y="36" class="epi-label">эпифиз</text>
-      <path d="M206 111h13" class="epi-callout"/>
-      <circle cx="219" cy="111" r="1.7" fill="var(--muted)"/>
-      <text x="226" y="114" class="epi-label">диафиз</text>
-      <path d="M206 189h13" class="epi-callout"/>
-      <circle cx="219" cy="189" r="1.7" fill="var(--muted)"/>
-      <text x="226" y="192" class="epi-label">эпифиз</text>
-      <text x="22" y="96" class="epi-label">K</text>
-      <text x="32" y="96" class="epi-label-strong">${factorText}</text>
-      <text x="22" y="108" class="epi-label">потенциал</text>
-      <path d="M36 113h19" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="2 3"/>
-      <path d="M56 106h16M56 106l-4-3m4 3-4 3" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
-      <path d="M94 150c0 8 4 12 12 12" fill="none" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>
-    </svg>`;
-}
-
-/* --- Fullscreen view of the epiphyseal illustration --- */
-
-function syncEpiphysisDialog(result) {
-  if (!result) return;
-  const figure = $('#epiphysisDialogFigure');
-  if (!figure) return;
-  figure.innerHTML = buildEpiphysisSvg(result.epiphysis, 'epiDialog');
-  const factor = $('#epiphysisDialogFactor');
-  if (factor) factor.textContent = result.state.short;
-  const caption = $('#epiphysisDialogCaption');
-  if (caption) caption.textContent = result.state.caption;
-}
-
-function initEpiphysisDialog() {
-  const open = $('#epiphysisOpen');
-  const dialog = $('#epiphysisDialog');
-  if (!open || !dialog) return;
-
-  open.addEventListener('click', () => {
-    if (AppState.lastGrowth) syncEpiphysisDialog(AppState.lastGrowth);
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  });
-
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
 }
 
 /* ============================================================
@@ -877,7 +760,7 @@ function renderGrowthChart(result) {
   const grid = chartAxis(width, height, margins, [80, 100, 120, 140, 160, 180, 200], [3, 6, 9, 12, 15, 18, 20]);
 
   container.innerHTML = `
-    <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Кривая роста пациента: текущий рост ${fmt(result.height)} см, прогноз ${fmt(result.finalHeight)} см">
+    <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" tabindex="0" aria-describedby="chartHint" aria-label="Кривая роста пациента: текущий рост ${fmt(result.height)} см, прогноз ${fmt(result.finalHeight)} см. Наведите курсор или используйте стрелки, чтобы измерить значения по возрасту.">
       ${grid}
       <path d="${smoothPath(p3)}" class="chart-ref-line" stroke-dasharray="3 4" opacity=".34"/>
       <path d="${smoothPath(p97)}" class="chart-ref-line" stroke-dasharray="3 4" opacity=".34"/>
@@ -889,10 +772,171 @@ function renderGrowthChart(result) {
       <circle cx="${xScale(20)}" cy="${yScale(result.finalHeight)}" r="4.2" class="chart-projection-dot"/>
       <text x="${xScale(chartAge) + 7}" y="${yScale(result.height) - 8}" class="chart-target-label">сейчас</text>
       <text x="${xScale(20) - 5}" y="${yScale(result.finalHeight) - 10}" text-anchor="end" class="chart-target-label">${fmt(result.finalHeight)} см</text>
-    </svg>`;
+      <rect class="chart-hover-area" x="${margins.left}" y="${margins.top}" width="${width - margins.left - margins.right}" height="${height - margins.top - margins.bottom}"/>
+      <g class="chart-measure" aria-hidden="true">
+        <line class="chart-measure-line" y1="${margins.top}" y2="${height - margins.bottom}"/>
+        <circle class="chart-measure-dot chart-measure-dot-ref" r="3.4"/>
+        <circle class="chart-measure-dot chart-measure-dot-forecast" r="4"/>
+      </g>
+    </svg>
+    <div class="chart-measure-tip" id="growthChartTip" aria-hidden="true"></div>`;
 
-  const figure = $('#growthChart');
-  if (figure) figure.setAttribute('aria-label', `Кривая роста: сейчас ${fmt(result.height)} см, прогноз ${fmt(result.finalHeight)} см, интервал ± ${fmt(result.ci)} см`);
+  const svg = container.querySelector('.chart-svg');
+  const measure = container.querySelector('.chart-measure');
+  const measureLine = container.querySelector('.chart-measure-line');
+  const dotRef = container.querySelector('.chart-measure-dot-ref');
+  const dotForecast = container.querySelector('.chart-measure-dot-forecast');
+  const tip = container.querySelector('.chart-measure-tip');
+  const readout = $('#chartReadout');
+  if (!svg || !measure || !measureLine || !dotRef || !dotForecast || !tip) return;
+
+  const plotLeft = margins.left;
+  const plotRight = width - margins.right;
+  let lastAge = chartAge;
+
+  const ageFromX = (x) => clamp(3 + ((x - plotLeft) / (plotRight - plotLeft)) * 17, 3, 20);
+
+  function valuesAt(age) {
+    const ref = heightAtAge(age, result.sex);
+    const sd = heightSdAtAge(age, result.sex);
+    let forecast = null;
+    let band = null;
+    if (age >= chartAge - 0.001) {
+      const fraction = attainedFraction(age, result.sex);
+      const ratio = clamp((fraction - startFraction) / Math.max(0.001, 1 - startFraction), 0, 1);
+      forecast = result.height + ((result.finalHeight - result.height) * ratio);
+      band = result.ci * ratio;
+    }
+    return {
+      age,
+      ref,
+      p3: ref - (1.88 * sd),
+      p97: ref + (1.88 * sd),
+      forecast,
+      band,
+    };
+  }
+
+  function hideMeasure() {
+    measure.classList.remove('is-active');
+    tip.classList.remove('is-active');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+
+  function showMeasure(age, clientX, clientY) {
+    const safeAge = clamp(age, 3, 20);
+    lastAge = safeAge;
+    const values = valuesAt(safeAge);
+    const x = xScale(safeAge);
+
+    measure.classList.add('is-active');
+    measureLine.setAttribute('x1', x);
+    measureLine.setAttribute('x2', x);
+    dotRef.setAttribute('cx', x);
+    dotRef.setAttribute('cy', yScale(values.ref));
+    if (values.forecast === null) {
+      dotForecast.style.display = 'none';
+    } else {
+      dotForecast.style.display = '';
+      dotForecast.setAttribute('cx', x);
+      dotForecast.setAttribute('cy', yScale(values.forecast));
+    }
+
+    const forecastRow = values.forecast === null
+      ? `<div class="chart-tip-row is-muted"><i class="dot dot-teal"></i><span>прогноз доступен с ${fmt(chartAge)} лет</span></div>`
+      : `<div class="chart-tip-row"><i class="dot dot-teal"></i><span>прогноз</span><b>${fmt(values.forecast)} ± ${fmt(values.band)} см</b></div>`;
+
+    tip.innerHTML = `<span class="chart-tip-age">${fmt(safeAge)} лет</span>`
+      + forecastRow
+      + `<div class="chart-tip-row"><i class="dot dot-blue"></i><span>P50</span><b>${fmt(values.ref)} см</b></div>`
+      + `<div class="chart-tip-row"><i class="dot dot-dashed"></i><span>P3–P97</span><b>${fmt(values.p3)}–${fmt(values.p97)} см</b></div>`;
+    tip.classList.add('is-active');
+    tip.setAttribute('aria-hidden', 'true');
+
+    const ctm = svg.getScreenCTM();
+    const rect = container.getBoundingClientRect();
+    let anchorX = clientX;
+    let anchorY = clientY;
+    if (!Number.isFinite(anchorX) || !Number.isFinite(anchorY)) {
+      if (!ctm) return;
+      const point = svg.createSVGPoint();
+      point.x = x;
+      point.y = yScale(values.forecast === null ? values.ref : values.forecast);
+      const screen = point.matrixTransform(ctm);
+      anchorX = screen.x;
+      anchorY = screen.y;
+    }
+
+    const relativeX = anchorX - rect.left;
+    const relativeY = anchorY - rect.top;
+    tip.style.left = '0px';
+    tip.style.top = '0px';
+    const tipWidth = tip.offsetWidth;
+    const tipHeight = tip.offsetHeight;
+    const half = tipWidth / 2;
+    const clampedX = clamp(relativeX, half + 8, rect.width - half - 8);
+    tip.classList.toggle('is-below', relativeY < tipHeight + 18);
+    tip.style.left = `${clampedX}px`;
+    tip.style.top = `${relativeY}px`;
+
+    if (readout) {
+      const forecastPhrase = values.forecast === null
+        ? 'прогноз недоступен'
+        : `прогноз ${fmt(values.forecast)} плюс-минус ${fmt(values.band)} сантиметра`;
+      readout.textContent = `${fmt(safeAge)} лет: ${forecastPhrase}, медиана ${fmt(values.ref)} сантиметра, диапазон ${fmt(values.p3)}–${fmt(values.p97)}.`;
+    }
+  }
+
+  const pointFromEvent = (event) => {
+    const ctm = svg.getScreenCTM();
+    if (!ctm || typeof svg.createSVGPoint !== 'function') return null;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    return point.matrixTransform(ctm.inverse());
+  };
+
+  svg.addEventListener('pointermove', (event) => {
+    const point = pointFromEvent(event);
+    if (!point) return;
+    if (point.x < plotLeft - 1 || point.x > plotRight + 1) {
+      hideMeasure();
+      return;
+    }
+    showMeasure(ageFromX(point.x), event.clientX, event.clientY);
+  });
+
+  svg.addEventListener('pointerdown', (event) => {
+    const point = pointFromEvent(event);
+    if (!point || point.x < plotLeft - 1 || point.x > plotRight + 1) return;
+    showMeasure(ageFromX(point.x), event.clientX, event.clientY);
+  });
+
+  svg.addEventListener('pointerleave', hideMeasure);
+  svg.addEventListener('blur', hideMeasure);
+
+  svg.addEventListener('keydown', (event) => {
+    const step = event.shiftKey ? 0.1 : 0.5;
+    let next = lastAge;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') next += step;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') next -= step;
+    else if (event.key === 'Home') next = 3;
+    else if (event.key === 'End') next = 20;
+    else if (event.key === 'Escape') {
+      hideMeasure();
+      return;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    showMeasure(clamp(next, 3, 20));
+  });
+
+  svg.addEventListener('focus', () => {
+    showMeasure(lastAge);
+  });
+
+  container.setAttribute('aria-label', `Кривая роста: сейчас ${fmt(result.height)} см, прогноз ${fmt(result.finalHeight)} см, интервал ± ${fmt(result.ci)} см. Наведите курсор или используйте стрелки, чтобы измерить значения по возрасту.`);
 }
 
 function renderGrowthBreakdown(result) {
@@ -1661,7 +1705,7 @@ const MYTHS = [
   },
   {
     id: 'supplements',
-    statement: 'БАДы «для роста» гарантированно добавляют сантиметры даже без дефицита nutrients.',
+    statement: 'БАДы «для роста» гарантированно добавляют сантиметры даже без дефицита нутриентов.',
     answer: 'myth',
     verdict: 'Это миф',
     explanation: 'Нет убедительных данных, что добавки у здоровых детей с нормальным питанием увеличивают конечный рост. Лечить нужно подтверждённый дефицит (например, железа или витамина D), а не назначать «средство для роста» всем подряд.',
@@ -1741,7 +1785,6 @@ function initApp() {
   initTabs();
   initDialogs();
   initGrowthCalculator();
-  initEpiphysisDialog();
   initClinicianCalculator();
   initChildCalculator();
   initTechnologyCatalog();
