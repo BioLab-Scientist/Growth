@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ChildPanel, ClinicianPanel, GrowthPanel } from './Calculators.jsx';
 import { TechnologyPanel } from './Technology.jsx';
+import { Calculator, Stethoscope, Baby, Microscope } from 'lucide-react';
 import './styles.css';
 
 const tabs = [
-  { id: 'calc', label: 'Калькулятор' },
-  { id: 'clinician', label: 'Ассистент врача' },
-  { id: 'child', label: 'Будущий ребёнок' },
-  { id: 'tech', label: 'Технологии' },
+  { id: 'calc', icon: Calculator, label: 'Калькулятор' },
+  { id: 'clinician', icon: Stethoscope, label: 'Ассистент врача' },
+  { id: 'child', icon: Baby, label: 'Будущий ребёнок' },
+  { id: 'tech', icon: Microscope, label: 'Технологии' },
 ];
 
 const themeKey = 'rost_theme_v1';
@@ -30,21 +31,15 @@ function tabFromHash(hash) {
 }
 
 function App() {
-  const [theme, setTheme] = useState(readTheme);
   const [active, setActive] = useState(() => tabFromHash(readHash()) ?? 'calc');
   const [methodRequest, setMethodRequest] = useState(() => Number(readHash() === 'methodology'));
   const tabRefs = useRef({});
-  const dark = theme === 'dark';
 
   useEffect(() => {
+    const theme = readTheme();
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#151e19' : '#f4f3ec';
-    try {
-      localStorage.setItem(themeKey, JSON.stringify(theme));
-    } catch {
-      // The selected theme still applies when storage is unavailable.
-    }
-  }, [theme, dark]);
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101f21' : '#f5f8f7';
+  }, []);
 
   useEffect(() => {
     function onHashChange() {
@@ -81,37 +76,15 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#workspace">Перейти к модулям</a>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <a className="brand" href="#top">
-            <svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true">
-              <path d="M5 5v18h18M8 19l5-6 4 2 6-8M18 7h5v5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Рост человека
-          </a>
-          <div className="header-actions">
-            <a href="#methodology" onClick={openMethodology}>Методика</a>
-            <button type="button" className="theme-button" onClick={() => setTheme(dark ? 'light' : 'dark')}>
-              {dark ? 'Светлая тема' : 'Тёмная тема'}
-            </button>
-          </div>
-        </div>
-      </header>
-
       <main className="shell" id="top">
-        <div className="intro">
-          <h1>Прогноз роста</h1>
-          <p>Оценка конечного роста по возрасту, текущим измерениям и росту родственников.</p>
-        </div>
-
         <div id="workspace" tabIndex={-1}>
           <div className="tabs" role="tablist" aria-label="Модули">
-            {tabs.map(({ id, label }, index) => (
+            {tabs.map(({ id, label, icon: Icon }, index) => (
               <button key={id} type="button" role="tab" id={`tab-${id}`}
                 ref={(button) => { tabRefs.current[id] = button; }}
                 aria-selected={active === id} aria-controls={`panel-${id}`} tabIndex={active === id ? 0 : -1}
                 onClick={() => setActive(id)} onKeyDown={(event) => handleTabKey(event, index)}>
-                {label}
+                <Icon size={17} aria-hidden="true" />{label}
               </button>
             ))}
           </div>

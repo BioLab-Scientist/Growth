@@ -49,29 +49,25 @@ a:hover { text-decoration-thickness: 2px; }
 [hidden] { display: none !important; }
 
 .shell { width: min(100% - 72px, 1184px); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--line); }
-.header-inner, .header-actions, .module-heading, .section-heading, .dialog-heading {
+.module-heading, .section-heading, .dialog-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
 }
-.header-inner { min-height: 68px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 720; }
-.header-actions { font-size: .875rem; }
-.theme-button, .secondary-button, .primary-button, .text-button {
+.secondary-button, .primary-button, .text-button {
   border-radius: var(--radius);
   min-height: 40px;
   padding: 6px 12px;
 }
-.theme-button, .secondary-button {
+.secondary-button {
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--control);
   font-size: .875rem;
   font-weight: 620;
 }
-.theme-button:hover, .secondary-button:hover, .secondary-button[aria-pressed="true"] { background: var(--tint); }
+.secondary-button:hover, .secondary-button[aria-pressed="true"] { background: var(--tint); }
 .secondary-button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .secondary-button[aria-disabled="true"] { cursor: default; }
 .primary-button { color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); font-weight: 650; }
@@ -79,18 +75,9 @@ a:hover { text-decoration-thickness: 2px; }
 .text-button { padding-inline: 0; border: 0; background: none; color: var(--accent); text-align: left; text-decoration: underline; text-underline-offset: .2em; }
 .text-button:hover { text-decoration-thickness: 2px; }
 
+main.shell { padding-top: clamp(12px, 2vw, 24px); }
 .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-150%); padding: 8px 12px; background: var(--paper); z-index: 1; }
 .skip-link:focus { transform: none; }
-.intro { padding-block: 35px 30px; }
-.intro h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.7rem, 5.2vw, 4.65rem);
-  line-height: 1.02;
-  font-weight: normal;
-  letter-spacing: -.042em;
-  color: var(--accent);
-}
-.intro p { margin-top: 12px; color: var(--muted); max-width: 62ch; }
 .tabs { display: flex; border-bottom: 1px solid var(--control); gap: 24px; }
 .tabs button {
   position: relative;
@@ -268,7 +255,6 @@ th, td { padding: 7px; border-bottom: 1px solid var(--line); }
 
 @media (max-width: 650px) {
   .calculator-layout, .catalog { grid-template-columns: minmax(0, 1fr); }
-  .intro { padding-block: 22px 20px; }
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
   .module-heading { align-items: start; gap: 9px; }
   .module-heading .secondary-button { flex: 0 0 auto; max-width: 45%; }
@@ -278,13 +264,82 @@ th, td { padding: 7px; border-bottom: 1px solid var(--line); }
 
 @media (max-width: 375px) {
   .shell { width: calc(100% - 24px); }
-  .header-inner, .header-actions { gap: 8px; }
-  .brand { gap: 4px; font-size: .875rem; }
-  .brand svg { width: 22px; }
-  .header-actions { font-size: .78rem; }
-  .theme-button { padding-inline: 6px; font-size: .78rem; }
   .module-heading { flex-wrap: wrap; }
   .module-heading .secondary-button { max-width: none; }
   .child-results { grid-template-columns: 1fr; }
   .child-result + .child-result { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+}
+
+:root {
+  --page: #f5f8f7;
+  --paper: #fff;
+  --ink: #172f32;
+  --muted: #536b6b;
+  --line: #d7e3df;
+  --control: #a4b9b4;
+  --accent: #006d62;
+  --accent-ink: #fff;
+  --tint: #e4f4ed;
+  --grid: #dee9e6;
+  --radius: 10px;
+  color: var(--ink);
+  background: var(--page);
+}
+:root[data-theme="dark"] {
+  --page: #101f21;
+  --paper: #192b2d;
+  --ink: #e7f2ef;
+  --muted: #aec4c1;
+  --line: #354c4d;
+  --accent: #93dfcd;
+  --tint: #263f3e;
+  color: var(--ink);
+  background: var(--page);
+}
+.tabs { gap: 5px; background: var(--paper); padding: 5px; border: 1px solid var(--line); border-radius: 14px; }
+.tabs button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 10px; min-height: 42px; font-size: .9rem; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-selected="true"]::after { content: none; }
+.module-heading { margin-block: 27px 15px; }
+h2, h3 { letter-spacing: -.035em; }
+.calculator-layout { gap: 20px; }
+.calculator-form, .result-sheet { border-radius: 17px; box-shadow: 0 4px 15px #12382b06; }
+.calculator-form { padding: 22px 24px 5px; }
+legend { font-size: 1.04rem; margin-bottom: 12px; }
+.fields input { min-height: 43px; border-color: var(--line); background: var(--page); }
+.result-summary {
+  --accent: #b7efd1; --muted: #c4dcd4;
+  background-color: #124944; color: #f3fff8;
+  border-radius: 16px 16px 0 0; padding: 22px 25px;
+  background-image: repeating-linear-gradient(90deg, transparent 0 11px, #b4eace66 11px 12px);
+  background-repeat: no-repeat; background-size: 40% 8px; background-position: top right;
+}
+.result-line { margin-block: 12px 18px; align-items: center; }
+.result-value { font-family: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }
+.result-line .range { background: #ffffff12; color: #e3f6eb; border-radius: 20px; padding: 3px 10px; font-size: .88rem; }
+.result-summary .stats { border-top: 1px solid #ffffff30; padding-top: 12px; gap: 8px 26px; }
+.chart-section { padding: 21px 24px; }
+.secondary-button { border-color: var(--line); }
+@media (max-width: 850px) {
+  .tabs button { font-size: .83rem; gap: 6px; padding-inline: 5px; }
+  .calculator-form, .result-summary, .chart-section { padding-inline: 17px; }
+}
+@media (max-width: 650px) {
+  .tabs button { justify-content: flex-start; padding-left: 10px; }
+  .module-heading { margin-top: 22px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes panel-enter {
+    from { opacity: .8; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  [role="tabpanel"]:not([hidden]), .technology-dialog[open] {
+    animation: panel-enter 160ms ease-out;
+  }
+
+  .tabs button, .secondary-button, .radio-fields label {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+  }
 }
